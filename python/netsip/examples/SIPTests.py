@@ -1,3 +1,21 @@
+#
+# SimplePhone example using NetSIP
+#
+# Copyright (C) 2026 WildRogerr
+#
+# This file is part of NetSIP.
+#
+# This example demonstrates how to use the NetSIP Python library.
+#
+# Features:
+# - SIP registration
+# - Make and receive calls
+# - RTP audio playback
+# - Speaker control
+# - Microphone control
+# - Automatic conversation mode
+#
+
 import asyncio
 import re
 from netsip import SIPManager

@@ -1,4 +1,3 @@
-.vscode/
 build/
 include/
 .idea/
@@ -10,3 +9,5 @@ include/
 /python/netsip/src/netsip/NetSIPCore
 /python/netsip/src/netsip/NetSIPCore.exe
 /java/netsip/target/
+/java/netsip/src/main/resources/org/netsip/native/linux-x86_64/NetSIPCore
+/java/netsip/src/main/resources/org/netsip/native/windows-x86_64/NetSIPCore.exe

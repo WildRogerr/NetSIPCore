@@ -4,41 +4,43 @@ Java SDK for controlling the NetSIPCore SIP engine.
 
 NetSIP provides a Java interface for building SIP applications using the native NetSIPCore engine.
 
-The SDK provides asynchronous control of SIP accounts, calls, audio devices and RTP audio playback.
+The SDK provides control over SIP accounts, calls, audio devices and RTP audio playback.
 
 ---
 
 # Features
 
-* SIP account registration
-* SIP account disconnection
-* Incoming and outgoing calls
-* Call answering and hang up
-* Speaker control
-* Microphone control
-* WAV audio playback into RTP stream
-* Automatic conversation mode
-* NetSIPCore log access
+- SIP account registration
+- SIP account disconnection
+- Incoming and outgoing calls
+- Call answering and hang up
+- Speaker control
+- Microphone control
+- Audio device control
+- WAV audio playback into RTP stream
+- Client state tracking
 
 ---
 
 # Architecture
 
-The Java SDK is a controller for the NetSIPCore native SIP engine.
+The Java SDK acts as a controller for the NetSIPCore native SIP engine.
 
-```
+```text
 Java Application
-        |
-        |
-        | JSON over TCP
-        |
-        v
+       |
+       v
+NetSIP Java SDK
+       |
+       | JSON over TCP
+       |
+       v
 NetSIPCore
-        |
-        v
+       |
+       v
 PJSUA2
-        |
-        v
+       |
+       v
 PJSIP
 ```
 
@@ -46,52 +48,64 @@ The SDK does not communicate with PJSIP directly.
 
 All SIP operations are performed by NetSIPCore.
 
+The SDK automatically starts the native engine and manages communication with it.
+
 ---
 
 # Requirements
 
-* Java 3.10+
-* SIP server compatible with PJSIP
+- Java 8 or newer
+- Maven (for building from source)
+- SIP server compatible with PJSIP
 
 The package includes the required NetSIPCore native engine.
 
 The SDK communicates with NetSIPCore using:
 
-```
+```text
 TCP 127.0.0.1:4890
 ```
 
 ---
 
-# Installation
+# Supported platforms
 
-## Install from PyPI
+- Windows x86_64
+- Linux x86_64
 
-```bash
-pip install netsip
-```
-
-The package automatically installs the correct NetSIPCore binary for the current operating system.
-
-Supported platforms:
-
-* Windows x64
-* Linux x64
+The native executable is bundled inside the SDK resources and extracted automatically when `SIPManager` is initialized.
 
 ---
 
-## Install from source
+# Installation
 
-For development:
+## Build from source
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/WildRogerr/NetSIPCore.git
-
-cd NetSIPCore/Java/netsip
-
-pip install .
 ```
 
+Navigate to the Java SDK directory:
+
+```bash
+cd NetSIPCore/java/netsip
+```
+
+Build the project:
+
+```bash
+mvn clean package
+```
+
+The resulting JAR file will be available in:
+
+```text
+target/
+```
+
+The generated JAR contains the Java SDK and bundled native engine resources.
 
 ---
 
@@ -99,11 +113,9 @@ pip install .
 
 Windows native binaries require Microsoft Visual C++ Runtime libraries.
 
-Install Microsoft Visual C++ Redistributable 2015-2022:
+Install Microsoft Visual C++ Redistributable 2015–2022:
 
-```
 https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist
-```
 
 ---
 
@@ -119,7 +131,7 @@ If microphone access is unavailable:
 
 Windows:
 
-```
+```text
 Settings
  → Privacy & security
  → Microphone
@@ -130,49 +142,44 @@ Settings
 
 # Quick start
 
-```Java
-import asyncio
+Import `SIPManager`:
 
-from netsip import SIPManager
-
-
-async def main():
-
-    sip = SIPManager()
-
-
-    await sip.subscriber_registration(
-        server="192.168.1.10",
-        number="1001",
-        password="password"
-    )
-
-
-    if sip.clients["1001"].current_state == "registered":
-
-        print("Registered")
-
-
-        await sip.call(
-            "1001",
-            "1002"
-        )
-
-
-        await asyncio.sleep(10)
-
-
-        await sip.hang_up(
-            "1001"
-        )
-
-
-    await sip.close_sipcore()
-
-
-
-asyncio.run(main())
+```java
+import org.netsip.SIPManager;
 ```
+
+Create an instance and register a SIP account:
+
+```java
+import org.netsip.SIPManager;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        SIPManager sip = new SIPManager();
+
+        sip.subscriberRegistration(
+            "192.168.1.10",
+            "1001",
+            "password",
+            null,
+            null,
+            true
+        );
+
+        Object state = sip.clients.get("1001");
+
+        System.out.println("Registration state: " + state);
+
+        sip.close();
+    }
+}
+```
+
+The `SIPManager` constructor automatically starts NetSIPCore and initializes communication.
+
+Call `close()` when the SDK is no longer needed.
 
 ---
 
@@ -180,66 +187,94 @@ asyncio.run(main())
 
 ## Create manager
 
-```Java
-sip = SIPManager()
+```java
+SIPManager sip = new SIPManager();
 ```
 
 Creates the NetSIPCore process and initializes communication.
+
+## Close manager
+
+```java
+sip.close();
+```
+
+Sends the shutdown command to NetSIPCore and waits for the native process to terminate.
 
 ---
 
 # Registration
 
-Register SIP account:
+## Register SIP account
 
-```Java
-await sip.subscriber_registration(
+```java
+sip.subscriberRegistration(
     server,
     number,
     password,
     proxy,
-    auth_username,
-    wait_for_registration = False
-)
+    authUsername,
+    waitForRegistration
+);
 ```
-Set wait_for_registration to False if registration confirmation is not needed
 
-Disconnect account:
+Parameters:
 
-```Java
-await sip.subscriber_disconnect(
-    number
-)
+| Parameter | Description |
+|---|---|
+| `server` | SIP server address |
+| `number` | SIP account username |
+| `password` | SIP account password |
+| `proxy` | Optional SIP proxy |
+| `authUsername` | Optional authentication username |
+| `waitForRegistration` | Wait for registration confirmation |
+
+If `authUsername` is `null` or empty, the account number is used as the authentication username.
+
+If `proxy` is `null`, an empty proxy value is used.
+
+Set `waitForRegistration` to `false` if registration confirmation is not required.
+
+When enabled, the method waits for registration confirmation for up to 10 seconds.
+
+## Disconnect account
+
+```java
+sip.subscriberDisconnect("1001");
 ```
+
+Disconnects the specified SIP account.
 
 ---
 
 # Calls
 
-Make outgoing call:
+## Make outgoing call
 
-```Java
-await sip.call(
-    number,
-    remote_number
-)
+```java
+sip.call(
+    "1001",
+    "1002"
+);
 ```
 
-Answer incoming call:
+Initiates an outgoing call from account `1001` to `1002`.
 
-```Java
-await sip.answer(
-    number
-)
+## Answer incoming call
+
+```java
+sip.answer("1001");
 ```
 
-Hang up:
+Answers an incoming call.
 
-```Java
-await sip.hang_up(
-    number
-)
+## Hang up
+
+```java
+sip.hangUp("1001");
 ```
+
+Terminates the active call.
 
 ---
 
@@ -247,26 +282,32 @@ await sip.hang_up(
 
 ## Audio device
 
-```Java
-await sip.device_off()
+Disable and enable audio devices:
 
-await sip.device_on()
+```java
+sip.deviceOff();
+
+sip.deviceOn();
 ```
 
 ## Speaker
 
-```Java
-await sip.mute(number)
+Mute and unmute the speaker:
 
-await sip.unmute(number)
+```java
+sip.mute("1001");
+
+sip.unmute("1001");
 ```
 
 ## Microphone
 
-```Java
-await sip.micoff(number)
+Disable and enable the microphone:
 
-await sip.micon(number)
+```java
+sip.micOff("1001");
+
+sip.micOn("1001");
 ```
 
 ---
@@ -275,107 +316,77 @@ await sip.micon(number)
 
 Send WAV audio into an active RTP call:
 
-```Java
-await sip.send_audio(
-    number,
-    wav_file
-)
+```java
+sip.sendAudio(
+    "1001",
+    wavFile
+);
 ```
 
 The WAV file path should be absolute.
 
 Example:
 
-```Java
-from pathlib import Path
+```java
+import java.nio.file.Paths;
 
-
-wav_file = Path(
+String wavFile = Paths.get(
     "audio/message.wav"
-).resolve()
+).toAbsolutePath().toString();
 
-
-await sip.send_audio(
+sip.sendAudio(
     "1001",
-    str(wav_file)
-)
+    wavFile
+);
 ```
 
 Windows example:
 
-```Java
-from pathlib import Path
+```java
+String wavFile = Paths.get(
+    "C:\\Audio\\message.wav"
+).toAbsolutePath().toString();
 
-
-wav_file = Path(
-    r"C:\Audio\message.wav"
-).resolve()
-
-
-await sip.send_audio(
+sip.sendAudio(
     "1001",
-    str(wav_file)
-)
-```
-
----
-
-# Automatic conversation mode
-
-NetSIP supports automatic WAV playback during active calls.
-
-Available files:
-
-```Java
-sip.wf_a
-sip.wf_b
-sip.wf_c
-```
-
-Enable:
-
-```Java
-sip.wf_a = "audio/message.wav"
-
-sip.autospeak = True
-```
-
-Disable:
-
-```Java
-sip.autospeak = False
+    wavFile
+);
 ```
 
 ---
 
 # Client state
 
-Registered accounts are available in:
+Registered accounts and their current state are available through:
 
-```Java
+```java
 sip.clients
 ```
 
 Example:
 
-```Java
-sip.clients["1001"]
+```java
+Map<String, Object> client = sip.clients.get("1001");
 ```
 
-Possible fields:
+Each client is represented by a map containing fields such as:
 
-```
+```text
 server
+proxy
 username
+auth_username
 current_state
 audio_state
 media_state
 remote_number
+command
 ```
 
-Call states:
+Possible call states include:
 
-```
+```text
+registering
 registered
 incoming
 ringing
@@ -384,22 +395,7 @@ streaming
 disconnected
 ```
 
----
-
-# Logs
-
-NetSIPCore logs are available:
-
-```Java
-sip.sipcore_log
-```
-
-Example:
-
-```Java
-for line in sip.sipcore_log:
-    print(line)
-```
+The client map is a `ConcurrentHashMap`, allowing concurrent access from different threads.
 
 ---
 
@@ -407,27 +403,26 @@ for line in sip.sipcore_log:
 
 Example applications are available in the GitHub repository:
 
-```
+```text
 examples/
 ```
 
 The examples demonstrate:
 
-* SIP registration
-* outgoing calls
-* incoming calls
-* RTP WAV playback
-* speaker control
-* microphone control
-* automatic conversation mode
+- SIP registration
+- Outgoing calls
+- Incoming calls
+- RTP WAV playback
+- Speaker control
+- Microphone control
 
 ---
 
 # Documentation
 
-Full documentation is available in the GitHub repository:
+Additional documentation is available in the GitHub repository:
 
-```
+```text
 docs/
  ├── API.md
  ├── JSON.md
@@ -437,9 +432,9 @@ docs/
 
 ---
 
-## License
+# License
 
-NetSIP Java library is licensed under the MIT License.
+NetSIP Java SDK is licensed under the MIT License.
 
 See `LICENSE` for the full license text.
 

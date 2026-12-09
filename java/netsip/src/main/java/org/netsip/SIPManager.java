@@ -9,8 +9,6 @@
 * See LICENSE file in the project root for more information.
 */
 
-
-
 package org.netsip;
 
 import java.io.BufferedReader;
@@ -345,7 +343,7 @@ public class SIPManager {
 
 
     @SuppressWarnings("unchecked")
-    public void micoff(String number) {
+    public void micOff(String number) {
         Object clientObject = clients.get(number);
 
         if (!(clientObject instanceof Map)) {
@@ -359,7 +357,7 @@ public class SIPManager {
 
 
     @SuppressWarnings("unchecked")
-    public void micon(String number) {
+    public void micOn(String number) {
         Object clientObject = clients.get(number);
 
         if (!(clientObject instanceof Map)) {
