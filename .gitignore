@@ -9,3 +9,4 @@ include/
 /python/netsip/src/netsip.egg-info
 /python/netsip/src/netsip/NetSIPCore
 /python/netsip/src/netsip/NetSIPCore.exe
+/java/netsip/target/
