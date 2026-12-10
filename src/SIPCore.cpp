@@ -791,6 +791,10 @@ void SIPCore::processPendingStates()
             item.remote,
             item.audio_state
         );
+
+        if (item.state == "failed") {
+            disconnectAccount(item.username);
+        }
     }
 }
 
