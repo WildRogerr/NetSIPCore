@@ -6,6 +6,10 @@ NetSIP provides a Java interface for building SIP applications using the native 
 
 The SDK provides control over SIP accounts, calls, audio devices and RTP audio playback.
 
+**Latest version:** `1.0.0`
+
+**Maven Central:** `io.github.wildrogerr:netsip-java:1.0.0`
+
 ---
 
 # Features
@@ -55,10 +59,9 @@ The SDK automatically starts the native engine and manages communication with it
 # Requirements
 
 - Java 8 or newer (64-bit)
-- Maven (for building from source)
 - SIP server compatible with PJSIP
 
-The package includes the required NetSIPCore native engine.
+The package includes the required NetSIPCore native engine. No separate installation or download of NetSIPCore is required.
 
 The SDK communicates with NetSIPCore using:
 
@@ -79,33 +82,47 @@ The native executable is bundled inside the SDK resources and extracted automati
 
 # Installation
 
-## Build from source
+NetSIP Java SDK is available on Maven Central.
 
-Clone the repository:
+## Maven
 
-```bash
-git clone https://github.com/WildRogerr/NetSIPCore.git
+Add the following dependency to your `pom.xml`:
+
+```xml
+<dependency>
+    <groupId>io.github.wildrogerr</groupId>
+    <artifactId>netsip-java</artifactId>
+    <version>1.0.0</version>
+</dependency>
 ```
 
-Navigate to the Java SDK directory:
+## Gradle (Groovy DSL)
 
-```bash
-cd NetSIPCore/java/netsip
+Add Maven Central to your repositories and the SDK to your dependencies in `build.gradle`:
+
+```groovy
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'io.github.wildrogerr:netsip-java:1.0.0'
+}
 ```
 
-Build the project:
+## Gradle (Kotlin DSL)
 
-```bash
-mvn clean package
+Add the following to your `build.gradle.kts`:
+
+```kotlin
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("io.github.wildrogerr:netsip-java:1.0.0")
+}
 ```
-
-The resulting JAR file will be available in:
-
-```text
-target/
-```
-
-The generated JAR contains the Java SDK and bundled native engine resources.
 
 ---
 
@@ -142,7 +159,7 @@ Settings
 
 # Quick start
 
-Import `SIPManager`:
+After adding the SDK dependency to your project, import `SIPManager`:
 
 ```java
 import org.netsip.SIPManager;
@@ -399,23 +416,11 @@ The client map is a `ConcurrentHashMap`, allowing concurrent access from differe
 
 ---
 
-## Examples
+# Examples
 
-Example applications are included in the repository to demonstrate how to use the NetSIP Java SDK.
+The published JAR includes the `SimplePhone` example application.
 
-The examples are provided as source code and are not part of the SDK's public API.
-
-Users can build and run the examples independently.
-
-Available examples include:
-
-- `SimplePhone` — a console-based SIP phone demonstrating registration, incoming and outgoing calls, and audio control.
-
-```text
-examples/
-```
-
-The examples demonstrate:
+`SimplePhone` is a console-based SIP phone demonstrating:
 
 - SIP registration
 - Outgoing calls
@@ -423,6 +428,62 @@ The examples demonstrate:
 - RTP WAV playback
 - Speaker control
 - Microphone control
+
+The example is included for testing and demonstration purposes and is not part of the SDK's public API.
+
+## Run SimplePhone
+
+In a Maven project with the NetSIP dependency, add the Maven Exec Plugin:
+
+```xml
+<build>
+    <plugins>
+        <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>exec-maven-plugin</artifactId>
+            <version>3.5.0</version>
+        </plugin>
+    </plugins>
+</build>
+```
+
+Run the example:
+
+```bash
+mvn exec:java -Dexec.mainClass=org.netsip.examples.SimplePhone
+```
+
+Example source code is also available in the repository.
+
+---
+
+# Building from source
+
+Clone the repository:
+
+```bash
+git clone https://github.com/WildRogerr/NetSIPCore.git
+```
+
+Navigate to the Java SDK directory:
+
+```bash
+cd NetSIPCore/java/netsip
+```
+
+Build the project:
+
+```bash
+mvn clean package
+```
+
+The resulting JAR file will be available in:
+
+```text
+target/
+```
+
+The generated JAR contains the Java SDK and bundled native engine resources.
 
 ---
 
