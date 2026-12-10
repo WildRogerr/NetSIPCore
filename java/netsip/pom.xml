@@ -5,18 +5,39 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.netsip</groupId>
+    <groupId>io.github.WildRogerr</groupId>
     <artifactId>netsip-java</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
     <name>NetSIP Java SDK</name>
-    <description>Java SDK for NetSIPCore SIP engine.</description>
+    <description>Java SDK for controlling the NetSIPCore native SIP engine.</description>
     <url>https://github.com/WildRogerr/NetSIPCore</url>
 
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/license/mit</url>
+            <distribution>repo</distribution>
+        </license>
+        <license>
+            <name>GNU General Public License v2.0 only</name>
+            <url>https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>WildRogerr</id>
+            <name>WildRogerr</name>
+            <url>https://github.com/WildRogerr</url>
+        </developer>
+    </developers>
+
     <scm>
-        <connection>scm:git:git://github.com/WildRogerr/NetSIPCore.git</connection>
-        <developerConnection>scm:git:ssh://github.com/WildRogerr/NetSIPCore.git</developerConnection>
+        <connection>scm:git:https://github.com/WildRogerr/NetSIPCore.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/WildRogerr/NetSIPCore.git</developerConnection>
         <url>https://github.com/WildRogerr/NetSIPCore</url>
     </scm>
 
@@ -67,7 +88,42 @@
                 </executions>
             </plugin>
 
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.12.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>central</publishingServerId>
+                    <autoPublish>false</autoPublish>
+                </configuration>
+            </plugin>
+
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>release</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>3.2.8</version>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 
 </project>

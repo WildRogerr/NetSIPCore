@@ -4,6 +4,7 @@ include/
 *.exe
 *.dll
 *.pdb
+/.vscode/
 /python/netsip/dist
 /python/netsip/src/netsip.egg-info
 /python/netsip/src/netsip/NetSIPCore

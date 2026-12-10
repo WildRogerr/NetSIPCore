@@ -54,7 +54,7 @@ The SDK automatically starts the native engine and manages communication with it
 
 # Requirements
 
-- Java 8 or newer
+- Java 8 or newer (64-bit)
 - Maven (for building from source)
 - SIP server compatible with PJSIP
 
@@ -399,9 +399,17 @@ The client map is a `ConcurrentHashMap`, allowing concurrent access from differe
 
 ---
 
-# Examples
+## Examples
 
-Example applications are available in the GitHub repository:
+Example applications are included in the repository to demonstrate how to use the NetSIP Java SDK.
+
+The examples are provided as source code and are not part of the SDK's public API.
+
+Users can build and run the examples independently.
+
+Available examples include:
+
+- `SimplePhone` — a console-based SIP phone demonstrating registration, incoming and outgoing calls, and audio control.
 
 ```text
 examples/
