@@ -38,6 +38,8 @@ class SimplePhone:
     async def main(self):
         
         while True:
+            print()
+            print()
             print('  Simple Phone Menu')
             print('---------------------------')
             print('  1) Registration')
@@ -95,6 +97,8 @@ class SimplePhone:
         if self.reg_state:
             print('Subscriber registered!')
             return
+        print()
+        print()
         server = await asyncio.to_thread(input, 'Enter server: ')
         proxy = await asyncio.to_thread(input, 'Enter proxy server or skip: ')
         login = await asyncio.to_thread(input, 'Enter number: ')
