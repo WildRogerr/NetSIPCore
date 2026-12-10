@@ -46,7 +46,7 @@ public class SIPManager {
     new LinkedBlockingQueue<>();
     private Map<String, CompletableFuture<Void>> regEvents =
     new ConcurrentHashMap<>();
-    private boolean lastRegistrationState = false;
+    public boolean lastRegistrationState = false;
     private Socket sipCoreSocket;
 
     
@@ -219,7 +219,7 @@ public class SIPManager {
                 event.get(10, TimeUnit.SECONDS);
 
             } catch (TimeoutException e) {
-                System.out.println("❌ " + number + ": Registration timeout");
+                System.out.println(number + ": Registration timeout");
 
                 regEvents.remove(number, event);
                 clients.remove(number);
@@ -829,10 +829,18 @@ public class SIPManager {
             client.put("remote_number", remoteNumber);
             client.put("audio_state", audioState);
         }
+
+        if (state.equals("registered")) {
+            CompletableFuture<Void> event = regEvents.get(username);
+
+            if (event != null) {
+                event.complete(null);
+            }
+        }
     }
 
 
-    private String getJsonString(
+    public String getJsonString(
         Map<String, Object> data,
         String key,
         String defaultValue
