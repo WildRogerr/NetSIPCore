@@ -5,7 +5,7 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>io.github.WildRogerr</groupId>
+    <groupId>io.github.wildrogerr</groupId>
     <artifactId>netsip-java</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
@@ -118,6 +118,9 @@
                                 <goals>
                                     <goal>sign</goal>
                                 </goals>
+                                <configuration>
+                                <keyname>BF050CAE1516AC909589A2EA499721C48EDCF607</keyname>
+                                </configuration>
                             </execution>
                         </executions>
                     </plugin>
