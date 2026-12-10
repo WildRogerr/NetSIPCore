@@ -1,6 +1,6 @@
 # NetSIPCore
 
-Cross-platform SIP engine based on **PJSUA2** with a TCP JSON API and an official Python SDK.
+Cross-platform SIP engine based on **PJSUA2** with a TCP JSON API and an official Python, Java and Go SDK.
 
 Current version:
 1.1.5
