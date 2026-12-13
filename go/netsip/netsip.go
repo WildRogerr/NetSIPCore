@@ -735,6 +735,19 @@ func (sip *SIPManager) SendAudio(
 	_ = sip.sendJSON(clientCopy)
 }
 
+func (sip *SIPManager) GetClient(username string) (*SIPClient, bool) {
+	sip.mu.RLock()
+	defer sip.mu.RUnlock()
+
+	client, exists := sip.Clients[username]
+	if !exists {
+		return nil, false
+	}
+
+	clientCopy := *client
+	return &clientCopy, true
+}
+
 func (sip *SIPManager) Close() {
 	message := map[string]any{
 		"command": "destroy",
