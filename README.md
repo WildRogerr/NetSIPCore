@@ -173,7 +173,7 @@ docs/JSON.md
 
 | Document | Description |
 |----------|-------------|
-| API.md | Python SDK API |
+| API.md | SDK API |
 | JSON.md | TCP JSON protocol |
 | ARCHITECTURE.md | Internal architecture |
 
@@ -187,7 +187,7 @@ Language-specific SDK documentation and examples are available in their respecti
 |----------|-------------|
 | BUILD.md | Building NetSIPCore |
 | INSTALL.md | Installation and runtime requirements |
-| API.md | Python SDK API |
+| API.md | SDK API |
 | JSON.md | TCP JSON protocol |
 | ARCHITECTURE.md | Internal architecture |
 
