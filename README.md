@@ -1,12 +1,10 @@
 # NetSIPCore
 
-Cross-platform SIP engine based on **PJSUA2** with a TCP JSON API and an official Python, Java and Go SDK.
+Cross-platform SIP engine based on **PJSUA2** with a TCP JSON API and official Python, Java and Go SDKs.
 
-Current version:
-1.1.5
+**Current version:** `1.1.5`
 
-Supported platforms:
-
+**Supported platforms:**
 - Windows x64
 - Linux x64
 
@@ -25,6 +23,8 @@ NetSIPCore is designed for developers who need a programmable SIP engine that ca
 - Microphone mute / unmute
 - TCP JSON API
 - Official Python SDK
+- Official Java SDK
+- Official Go SDK
 - Windows support
 - Linux support
 
@@ -32,46 +32,52 @@ NetSIPCore is designed for developers who need a programmable SIP engine that ca
 
 ## Architecture
 
-```
-                Application
-                     │
-                     │
-     ┌───────────────┴───────────────┐
-     │                               │
-Python SDK                     Any language
-(NetSIP)                       TCP Client
-     │                               │
-     └───────────────┬───────────────┘
-                     │
-             JSON over TCP
-                     │
-                     ▼
-               NetSIPCore
-                     │
-                     ▼
-                  PJSUA2
-                     │
-                     ▼
-                   PJSIP
-                     │
-                     ▼
-                 SIP Server
+```text
+                    Application
+                         │
+          ┌──────────────┼──────────────┐
+          │              │              │
+      Python SDK      Java SDK       Go SDK
+          │              │              │
+          └──────────────┼──────────────┘
+                         │
+                  TCP JSON API
+                         │
+                         ▼
+                    NetSIPCore
+                         │
+                         ▼
+                      PJSUA2
+                         │
+                         ▼
+                       PJSIP
+                         │
+                         ▼
+                     SIP Server
 ```
 
-NetSIPCore is completely independent of the Python SDK.
+NetSIPCore is completely independent of its official SDKs.
 
-Any programming language capable of sending and receiving JSON over TCP can control the SIP engine.
+The engine exposes a TCP JSON API, allowing any programming language capable of TCP communication and JSON serialization to control it.
+
+The official SDKs provide convenient language-specific interfaces for working with NetSIPCore.
 
 ---
 
 ## Repository structure
 
-```
+```text
 src/
     NetSIPCore source code
 
 python/
     Official Python SDK
+
+java/
+    Official Java SDK
+
+go/
+    Official Go SDK
 
 examples/
     Example applications
@@ -87,9 +93,9 @@ README.md
 
 ## Building
 
-Build instructions are available in:
+Build instructions for NetSIPCore are available in:
 
-```
+```text
 docs/BUILD.md
 ```
 
@@ -99,33 +105,55 @@ docs/BUILD.md
 
 Installation instructions for Windows and Linux are available in:
 
-```
+```text
 docs/INSTALL.md
 ```
 
 ---
 
-## Python SDK
+## Official SDKs
 
-The official Python SDK is located in:
+NetSIPCore provides official SDKs for the following programming languages.
 
-```
+### Python SDK
+
+Located in:
+
+```text
 python/
 ```
 
-After installation:
+Import:
 
 ```python
 from netsip import SIPManager
 ```
 
-See:
+See `python/examples/` for usage examples.
 
-```
-python/examples/
+### Java SDK
+
+Located in:
+
+```text
+java/
 ```
 
-for usage examples.
+The Java SDK provides a Java interface for controlling NetSIPCore.
+
+See `java/` for usage examples and additional documentation.
+
+### Go SDK
+
+Located in:
+
+```text
+go/
+```
+
+The Go SDK provides an idiomatic Go interface for controlling NetSIPCore.
+
+See `go/` for usage examples and additional documentation.
 
 ---
 
@@ -135,7 +163,7 @@ NetSIPCore is controlled using a newline-delimited JSON protocol over TCP.
 
 Protocol documentation:
 
-```
+```text
 docs/JSON.md
 ```
 
@@ -143,11 +171,13 @@ docs/JSON.md
 
 ## API Documentation
 
-Python SDK documentation:
+| Document | Description |
+|----------|-------------|
+| API.md | Python SDK API |
+| JSON.md | TCP JSON protocol |
+| ARCHITECTURE.md | Internal architecture |
 
-```
-docs/API.md
-```
+Language-specific SDK documentation and examples are available in their respective directories.
 
 ---
 
@@ -167,4 +197,4 @@ docs/API.md
 
 NetSIPCore is distributed under the GNU General Public License version 2.
 
-See the LICENSE file for details.
+See the `LICENSE` file for details.
